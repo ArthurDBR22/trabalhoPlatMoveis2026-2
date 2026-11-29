@@ -298,7 +298,7 @@ class CreateWorkoutActivity : AppCompatActivity() {
             finish()
         }
         findViewById<LinearLayout>(R.id.navPerfil)?.setOnClickListener {
-            startActivity(Intent(this, ConfiguracoesActivity::class.java))
+            startActivity(Intent(this, InstructorProfileActivity::class.java))
         }
     }
 }

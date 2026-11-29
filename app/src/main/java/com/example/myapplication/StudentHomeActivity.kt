@@ -58,7 +58,7 @@ class StudentHomeActivity : AppCompatActivity() {
         }
 
         findViewById<CardView>(R.id.cardMeusTreinos)?.setOnClickListener {
-            startActivity(Intent(this, CreateWorkoutActivity::class.java))
+            startActivity(Intent(this, ExerciciosActivity::class.java))
         }
 
         // Bottom Navigation Bar (4 tabs: Início, Treinos, Social, Perfil)
@@ -72,7 +72,7 @@ class StudentHomeActivity : AppCompatActivity() {
         }
 
         navTreinos?.setOnClickListener {
-            startActivity(Intent(this, ExerciciosActivity::class.java))
+            startActivity(Intent(this, StudentWorkoutHubActivity::class.java))
             finish()
         }
 
@@ -85,6 +85,11 @@ class StudentHomeActivity : AppCompatActivity() {
             startActivity(Intent(this, StudentProfileActivity::class.java))
             finish()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        loadStudentHomeData()
     }
 
     private fun loadStudentHomeData() {

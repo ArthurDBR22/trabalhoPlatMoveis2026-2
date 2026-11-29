@@ -3,6 +3,7 @@ package com.example.telatreinosamigosecadastro
 import com.example.myapplication.R
 import com.example.myapplication.ExerciciosActivity
 import com.example.myapplication.StudentHomeActivity
+import com.example.myapplication.StudentWorkoutHubActivity
 import com.example.myapplication.StudentProfileActivity
 import com.example.telasocialepublicacao.SocialActivity
 
@@ -91,7 +92,7 @@ class MeusAmigosActivity : AppCompatActivity() {
         }
 
         navTreinos?.setOnClickListener {
-            startActivity(Intent(this, ExerciciosActivity::class.java))
+            startActivity(Intent(this, StudentWorkoutHubActivity::class.java))
             finish()
         }
 

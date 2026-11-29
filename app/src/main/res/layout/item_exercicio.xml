@@ -93,16 +93,4 @@
 
     </LinearLayout>
 
-    <!-- SETA PARA DETALHES -->
-    <TextView
-        android:id="@+id/btnDetalhar"
-        android:layout_width="22dp"
-        android:layout_height="match_parent"
-        android:gravity="center"
-        android:text="›"
-        android:textSize="27sp"
-        android:textColor="#0878E8"
-        android:clickable="true"
-        android:focusable="true"/>
-
 </LinearLayout>

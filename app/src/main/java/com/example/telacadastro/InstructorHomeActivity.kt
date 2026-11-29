@@ -11,6 +11,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import com.example.myapplication.ConfiguracoesActivity
 import com.example.myapplication.R
+import com.example.myapplication.data.model.User
 import com.example.myapplication.data.repository.UnifitRepositoryImpl
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
@@ -31,16 +32,12 @@ class InstructorHomeActivity : AppCompatActivity() {
         loadProfessorProfile()
 
         // Top bar icons
-        findViewById<ImageView>(R.id.btnMenu)?.setOnClickListener {
-            showSeedDialog()
-        }
-
-        findViewById<ImageView>(R.id.btnCalendar)?.setOnClickListener {
-            startActivity(Intent(this, InstructorAgendaActivity::class.java))
+        findViewById<ImageView>(R.id.btnConfiguracoes)?.setOnClickListener {
+            startActivity(Intent(this, ConfiguracoesActivity::class.java))
         }
 
         findViewById<ImageView>(R.id.btnNotification)?.setOnClickListener {
-            showSeedDialog()
+            Toast.makeText(this, "Notificações do Instrutor", Toast.LENGTH_SHORT).show()
         }
 
         // Quick Actions
@@ -73,7 +70,7 @@ class InstructorHomeActivity : AppCompatActivity() {
         }
 
         findViewById<LinearLayout>(R.id.navPerfil)?.setOnClickListener {
-            startActivity(Intent(this, ConfiguracoesActivity::class.java))
+            startActivity(Intent(this, InstructorProfileActivity::class.java))
         }
     }
 
@@ -91,32 +88,41 @@ class InstructorHomeActivity : AppCompatActivity() {
                     txtGreeting?.text = "Olá, Prof. ${user.name.substringBefore(" ")}!"
                 }
                 
-                // Busca a quantidade real de alunos no banco
+                // Busca os alunos do banco e aplica a regra de 3 dias de atividade
                 val studentsSnapshot = firestore.collection("users")
                     .whereEqualTo("role", "STUDENT")
                     .get()
                     .await()
-                val alunosCount = studentsSnapshot.size()
+                
+                val students = studentsSnapshot.toObjects(User::class.java)
+                val threeDaysMs = 3L * 24 * 60 * 60 * 1000
+                val now = System.currentTimeMillis()
 
-                // Quantidade real de aulas (no mock tem 2)
+                var activeStudentsCount = 0
+                students.forEach { student ->
+                    val lastAccess = student.updatedAt?.toDate()?.time ?: student.createdAt?.toDate()?.time ?: 0L
+                    val isAtivo = (now - lastAccess) <= threeDaysMs && lastAccess > 0L
+                    if (isAtivo) {
+                        activeStudentsCount++
+                    }
+                }
+
                 val aulasCount = 2
                 
-                // Treinos criados pelo instrutor
                 val treinosSnapshot = firestore.collectionGroup("workouts")
                     .whereEqualTo("createdByInstructorId", uid)
                     .get()
                     .await()
-                val treinosCount = if (treinosSnapshot.isEmpty) 12 else treinosSnapshot.size() // usa 12 de placeholder caso zere para ver algo na interface
+                val treinosCount = if (treinosSnapshot.isEmpty) 12 else treinosSnapshot.size()
                 
                 withContext(kotlinx.coroutines.Dispatchers.Main) {
-                    txtStatAlunos?.text = alunosCount.toString()
+                    txtStatAlunos?.text = activeStudentsCount.toString()
                     txtStatTreinosCriados?.text = treinosCount.toString()
                     txtStatAulas?.text = aulasCount.toString()
                 }
             } catch (e: Exception) {
-                // Fallback para caso não consiga buscar
                 withContext(kotlinx.coroutines.Dispatchers.Main) {
-                    txtStatAlunos?.text = "7"
+                    txtStatAlunos?.text = "0"
                     txtStatTreinosCriados?.text = "12"
                     txtStatAulas?.text = "2"
                 }

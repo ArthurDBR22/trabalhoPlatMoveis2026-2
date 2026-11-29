@@ -52,7 +52,7 @@ class HistoryActivity : AppCompatActivity() {
                     true
                 }
                 R.id.nav_workout -> {
-                    startActivity(Intent(this, ExerciciosActivity::class.java))
+                    startActivity(Intent(this, StudentWorkoutHubActivity::class.java))
                     finish()
                     true
                 }

@@ -80,7 +80,7 @@ class StudentProfileActivity : AppCompatActivity() {
         }
 
         findViewById<LinearLayout>(R.id.navTreinos)?.setOnClickListener {
-            startActivity(Intent(this, ExerciciosActivity::class.java))
+            startActivity(Intent(this, StudentWorkoutHubActivity::class.java))
             finish()
         }
 
@@ -92,6 +92,17 @@ class StudentProfileActivity : AppCompatActivity() {
         findViewById<LinearLayout>(R.id.navPerfil)?.setOnClickListener {
             // Already here
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        val edtName = findViewById<EditText>(R.id.edtProfileName)
+        val edtEmail = findViewById<EditText>(R.id.edtProfileEmail)
+        val edtDob = findViewById<EditText>(R.id.edtProfileDob)
+        val edtGender = findViewById<EditText>(R.id.edtProfileGender)
+        val edtHeight = findViewById<EditText>(R.id.edtProfileHeight)
+        val edtWeight = findViewById<EditText>(R.id.edtProfileWeight)
+        loadUserProfile(edtName, edtEmail, edtDob, edtGender, edtHeight, edtWeight)
     }
 
     private fun currentUserId(): String? = auth.currentUser?.uid

@@ -225,7 +225,6 @@ class ExerciciosActivity : Activity() {
             val grupo = item.findViewById<TextView>(R.id.txtGrupo)
             val series = item.findViewById<TextView>(R.id.txtSeries)
             val repeticoes = item.findViewById<TextView>(R.id.txtRepeticoes)
-            val btnDetalhar = item.findViewById<TextView>(R.id.btnDetalhar)
 
             numero.text = (indice + 1).toString()
             nome.text = exercicio.nome
@@ -234,7 +233,7 @@ class ExerciciosActivity : Activity() {
             repeticoes.text = exercicio.repeticoes
             imagem.setImageResource(exercicio.imagem)
 
-            btnDetalhar.setOnClickListener {
+            item.setOnClickListener {
                 val intent = Intent(this, DetalheExercicioActivity::class.java).apply {
                     putExtra("numero", indice + 1)
                     putExtra("nome", exercicio.nome)
@@ -268,7 +267,8 @@ class ExerciciosActivity : Activity() {
 
         findViewById<LinearLayout>(R.id.navTreinos)
             ?.setOnClickListener {
-                // Already here
+                startActivity(Intent(this, StudentWorkoutHubActivity::class.java))
+                finish()
             }
 
         findViewById<LinearLayout>(R.id.navSocial)

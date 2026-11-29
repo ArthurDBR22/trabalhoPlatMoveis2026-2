@@ -4,6 +4,7 @@ import com.example.myapplication.R
 import com.example.myapplication.ExerciciosActivity
 import com.example.myapplication.StudentHomeActivity
 import com.example.myapplication.StudentProfileActivity
+import com.example.myapplication.StudentWorkoutHubActivity
 import com.example.myapplication.data.model.FeedPost
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FieldValue
@@ -75,7 +76,7 @@ class FeedFragment : Fragment() {
                     true
                 }
                 R.id.nav_workout -> {
-                    startActivity(Intent(requireContext(), ExerciciosActivity::class.java))
+                    startActivity(Intent(requireContext(), StudentWorkoutHubActivity::class.java))
                     true
                 }
                 R.id.nav_social -> true

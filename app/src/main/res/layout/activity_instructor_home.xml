@@ -42,9 +42,9 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- Ícones do Topo (Notificação e Calendário) -->
+            <!-- Ícones do Topo (Notificação e Configuração) -->
             <ImageView
-                android:id="@+id/btnCalendar"
+                android:id="@+id/btnConfiguracoes"
                 android:layout_width="38dp"
                 android:layout_height="38dp"
                 android:layout_marginEnd="24dp"
@@ -52,7 +52,7 @@
                 android:background="@drawable/bg_input_rounded"
                 android:backgroundTint="#22FFFFFF"
                 android:padding="8dp"
-                android:src="@drawable/baseline_calendar_month_24"
+                android:src="@drawable/ic_engrenagem"
                 app:tint="@android:color/white"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
@@ -68,7 +68,7 @@
                 android:padding="8dp"
                 android:src="@drawable/baseline_notifications_24"
                 app:tint="@android:color/white"
-                app:layout_constraintEnd_toStartOf="@+id/btnCalendar"
+                app:layout_constraintEnd_toStartOf="@+id/btnConfiguracoes"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <!-- Perfil e Saudação do Professor -->

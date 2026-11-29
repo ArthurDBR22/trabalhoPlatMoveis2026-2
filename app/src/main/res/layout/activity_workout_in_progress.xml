@@ -52,36 +52,6 @@
         app:layout_constraintStart_toEndOf="@id/ivDumbbellSmall"
         app:layout_constraintTop_toTopOf="@id/ivBack" />
 
-    <ImageView
-        android:id="@+id/ivMore"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_marginTop="32dp"
-        android:layout_marginEnd="8dp"
-        android:padding="12dp"
-        android:src="@drawable/ic_more_vert"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <ImageView
-        android:id="@+id/ivBell"
-        android:layout_width="48dp"
-        android:layout_height="48dp"
-        android:layout_marginTop="32dp"
-        android:padding="12dp"
-        android:src="@drawable/ic_notifications"
-        app:layout_constraintEnd_toStartOf="@id/ivMore"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <View
-        android:layout_width="8dp"
-        android:layout_height="8dp"
-        android:layout_marginTop="14dp"
-        android:layout_marginEnd="14dp"
-        android:background="@drawable/bg_button_red"
-        app:layout_constraintEnd_toEndOf="@id/ivBell"
-        app:layout_constraintTop_toTopOf="@id/ivBell" />
-
     <!-- Content Area -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
@@ -211,9 +181,8 @@
                     android:padding="4dp">
 
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:layout_weight="1"
                         android:background="@drawable/bg_pill_blue"
                         android:gravity="center"
                         android:orientation="horizontal">
@@ -228,25 +197,6 @@
                             android:layout_marginStart="8dp"
                             android:text="Cronômetro"
                             android:textColor="@android:color/white"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:gravity="center"
-                        android:orientation="horizontal">
-                        <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:src="@drawable/ic_list" />
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:text="Exercícios"
-                            android:textColor="#0022AA"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </LinearLayout>
@@ -478,151 +428,6 @@
                                 android:textColor="#666666"
                                 android:textSize="14sp" />
                         </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="#E6F0FF"
-                            android:paddingStart="12dp"
-                            android:paddingTop="6dp"
-                            android:paddingEnd="12dp"
-                            android:paddingBottom="6dp">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Ver detalhes >"
-                                android:textColor="#0022AA"
-                                android:textSize="12sp"
-                                android:textStyle="bold" />
-                        </LinearLayout>
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
-
-                <!-- Tempo Rápido -->
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Tempo rápido"
-                        android:textColor="#001155"
-                        android:textStyle="bold" />
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:text="Definir tempo"
-                        android:textColor="#3C7BFF"
-                        android:textSize="12sp" />
-                </RelativeLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:orientation="horizontal"
-                    android:weightSum="5">
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="36dp"
-                        android:layout_marginEnd="4dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_chip_unselected"
-                        android:gravity="center"
-                        android:text="30s"
-                        android:textColor="#666666"
-                        android:textSize="12sp" />
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="36dp"
-                        android:layout_marginEnd="4dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_chip_selected"
-                        android:gravity="center"
-                        android:text="1min 30s"
-                        android:textColor="#3C7BFF"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="36dp"
-                        android:layout_marginEnd="4dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_chip_unselected"
-                        android:gravity="center"
-                        android:text="2min"
-                        android:textColor="#666666"
-                        android:textSize="12sp" />
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="36dp"
-                        android:layout_marginEnd="4dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_chip_unselected"
-                        android:gravity="center"
-                        android:text="3min"
-                        android:textColor="#666666"
-                        android:textSize="12sp" />
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="36dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_chip_unselected"
-                        android:gravity="center"
-                        android:text="5min"
-                        android:textColor="#666666"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <!-- Notificações -->
-                <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    app:cardBackgroundColor="#F5F9FF"
-                    app:cardCornerRadius="16dp"
-                    app:cardElevation="0dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal"
-                        android:padding="16dp">
-
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:src="@drawable/ic_notifications"
-                            app:tint="#3C7BFF" />
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
-                            android:layout_weight="1"
-                            android:orientation="vertical">
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Notificações"
-                                android:textColor="#001155"
-                                android:textStyle="bold" />
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="Receba um aviso quando o tempo de descanso terminar."
-                                android:textColor="#666666"
-                                android:textSize="12sp" />
-                        </LinearLayout>
-
-                        <com.google.android.material.switchmaterial.SwitchMaterial
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:backgroundTint="@color/corBotao"
-                            android:checked="true" />
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
