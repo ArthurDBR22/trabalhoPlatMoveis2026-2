@@ -89,11 +89,11 @@ class StudentExercisesActivity : AppCompatActivity() {
         categoryButtons.forEach { button ->
             val isSelected = button.text.toString().equals(selectedCategory, ignoreCase = true)
             if (isSelected) {
-                button.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.WHITE))
+                button.setBackgroundResource(R.drawable.bg_pill_selected)
                 button.setTextColor(Color.parseColor("#007BFF"))
                 button.setTypeface(null, android.graphics.Typeface.BOLD)
             } else {
-                button.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.TRANSPARENT))
+                button.setBackgroundResource(R.drawable.bg_pill_unselected)
                 button.setTextColor(Color.WHITE)
                 button.setTypeface(null, android.graphics.Typeface.NORMAL)
             }

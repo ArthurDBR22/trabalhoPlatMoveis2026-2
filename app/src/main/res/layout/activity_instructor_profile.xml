@@ -59,13 +59,13 @@
                     android:id="@+id/btnConfiguracoesHeader"
                     android:layout_width="40dp"
                     android:layout_height="40dp"
-                    android:layout_alignParentEnd="true"
                     android:layout_alignParentTop="true"
+                    android:layout_alignParentEnd="true"
                     android:background="@drawable/bg_input_rounded"
                     android:backgroundTint="#22FFFFFF"
                     android:contentDescription="Configurações"
                     android:padding="8dp"
-                    android:src="@drawable/ic_engrenagem"
+                    android:src="@drawable/baseline_settings_24"
                     app:tint="@android:color/white" />
             </RelativeLayout>
 

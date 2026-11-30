@@ -139,7 +139,7 @@ class WorkoutInProgressActivity : AppCompatActivity() {
         // 1. Salvar na coleção de histórico do usuário
         val historyRef = firestore.collection("users")
             .document(userId)
-            .collection("history")
+            .collection("workout_sessions")
             .document(sessionId)
         batch.set(historyRef, session)
 
