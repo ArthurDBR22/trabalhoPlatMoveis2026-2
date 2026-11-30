@@ -105,13 +105,18 @@
                         android:src="@android:drawable/ic_menu_search"
                         app:tint="#6C757D" />
 
-                    <TextView
+                    <EditText
+                        android:id="@+id/edtSearchExercise"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
-                        android:text="Buscar exercício ou equipamento..."
-                        android:textColor="#ADB5BD"
-                        android:textSize="11sp" />
+                        android:background="@null"
+                        android:hint="Buscar exercício ou equipamento..."
+                        android:textColor="#0A192F"
+                        android:textColorHint="#ADB5BD"
+                        android:textSize="12sp"
+                        android:imeOptions="actionSearch"
+                        android:singleLine="true" />
                 </LinearLayout>
 
                 <!-- Botão Filtros -->
@@ -162,6 +167,7 @@
 
                     <!-- SELECIONADA (Fundo Branco, Texto Azul Escuro e Negrito) -->
                     <Button
+                        android:id="@+id/btnCategoryTodos"
                         android:layout_width="wrap_content"
                         android:layout_height="32dp"
                         android:layout_marginEnd="6dp"
@@ -175,6 +181,7 @@
 
                     <!-- NÃO SELECIONADA (Fundo Transparente, Texto Branco) -->
                     <Button
+                        android:id="@+id/btnCategoryPeito"
                         android:layout_width="wrap_content"
                         android:layout_height="32dp"
                         android:layout_marginHorizontal="3dp"
@@ -186,6 +193,7 @@
                         app:cornerRadius="16dp" />
 
                     <Button
+                        android:id="@+id/btnCategoryCostas"
                         android:layout_width="wrap_content"
                         android:layout_height="32dp"
                         android:layout_marginHorizontal="3dp"
@@ -197,6 +205,7 @@
                         app:cornerRadius="16dp" />
 
                     <Button
+                        android:id="@+id/btnCategoryPernas"
                         android:layout_width="wrap_content"
                         android:layout_height="32dp"
                         android:layout_marginHorizontal="3dp"
@@ -208,6 +217,7 @@
                         app:cornerRadius="16dp" />
 
                     <Button
+                        android:id="@+id/btnCategoryOmbros"
                         android:layout_width="wrap_content"
                         android:layout_height="32dp"
                         android:layout_marginHorizontal="3dp"
@@ -219,6 +229,7 @@
                         app:cornerRadius="16dp" />
 
                     <Button
+                        android:id="@+id/btnCategoryBracos"
                         android:layout_width="wrap_content"
                         android:layout_height="32dp"
                         android:layout_marginHorizontal="3dp"
@@ -230,6 +241,7 @@
                         app:cornerRadius="16dp" />
 
                     <Button
+                        android:id="@+id/btnCategoryCore"
                         android:layout_width="wrap_content"
                         android:layout_height="32dp"
                         android:layout_marginStart="3dp"
@@ -242,7 +254,7 @@
                 </LinearLayout>
             </HorizontalScrollView>
 
-            <!-- GRELHA DE EXERCÍCIOS (2 Colunas com cartões adaptados) -->
+            <!-- GRELHA DE EXERCÍCIOS (2 Colunas) -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -256,6 +268,7 @@
 
                 <!-- Linha 1 -->
                 <LinearLayout
+                    android:id="@+id/rowEx1"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="10dp"
@@ -264,16 +277,18 @@
 
                     <!-- Cartão 1: Supino reto -->
                     <LinearLayout
+                        android:id="@+id/cardEx1"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginEnd="6dp"
                         android:background="@drawable/bg_input_rounded"
                         android:elevation="2dp"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:orientation="vertical"
                         android:padding="10dp">
 
-                        <!-- Bloco da imagem da máquina (pronto para receber upload do instrutor) -->
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="90dp"
@@ -299,27 +314,19 @@
                             android:text="Peito"
                             android:textColor="#6C757D"
                             android:textSize="10sp" />
-
-                        <Button
-                            android:layout_width="match_parent"
-                            android:layout_height="32dp"
-                            android:layout_marginTop="8dp"
-                            android:backgroundTint="#EBF5FB"
-                            android:text="📖 Ver exercício"
-                            android:textAllCaps="false"
-                            android:textColor="#007BFF"
-                            android:textSize="10sp"
-                            app:cornerRadius="6dp" />
                     </LinearLayout>
 
                     <!-- Cartão 2: Peck deck -->
                     <LinearLayout
+                        android:id="@+id/cardEx2"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="6dp"
                         android:background="@drawable/bg_input_rounded"
                         android:elevation="2dp"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:orientation="vertical"
                         android:padding="10dp">
 
@@ -348,22 +355,12 @@
                             android:text="Peito"
                             android:textColor="#6C757D"
                             android:textSize="10sp" />
-
-                        <Button
-                            android:layout_width="match_parent"
-                            android:layout_height="32dp"
-                            android:layout_marginTop="8dp"
-                            android:backgroundTint="#EBF5FB"
-                            android:text="📖 Ver exercício"
-                            android:textAllCaps="false"
-                            android:textColor="#007BFF"
-                            android:textSize="10sp"
-                            app:cornerRadius="6dp" />
                     </LinearLayout>
                 </LinearLayout>
 
                 <!-- Linha 2 -->
                 <LinearLayout
+                    android:id="@+id/rowEx2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="10dp"
@@ -372,12 +369,15 @@
 
                     <!-- Cartão 3: Puxada alta -->
                     <LinearLayout
+                        android:id="@+id/cardEx3"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginEnd="6dp"
                         android:background="@drawable/bg_input_rounded"
                         android:elevation="2dp"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:orientation="vertical"
                         android:padding="10dp">
 
@@ -406,27 +406,19 @@
                             android:text="Costas"
                             android:textColor="#6C757D"
                             android:textSize="10sp" />
-
-                        <Button
-                            android:layout_width="match_parent"
-                            android:layout_height="32dp"
-                            android:layout_marginTop="8dp"
-                            android:backgroundTint="#EBF5FB"
-                            android:text="📖 Ver exercício"
-                            android:textAllCaps="false"
-                            android:textColor="#007BFF"
-                            android:textSize="10sp"
-                            app:cornerRadius="6dp" />
                     </LinearLayout>
 
                     <!-- Cartão 4: Remada baixa -->
                     <LinearLayout
+                        android:id="@+id/cardEx4"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="6dp"
                         android:background="@drawable/bg_input_rounded"
                         android:elevation="2dp"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:orientation="vertical"
                         android:padding="10dp">
 
@@ -455,22 +447,12 @@
                             android:text="Costas"
                             android:textColor="#6C757D"
                             android:textSize="10sp" />
-
-                        <Button
-                            android:layout_width="match_parent"
-                            android:layout_height="32dp"
-                            android:layout_marginTop="8dp"
-                            android:backgroundTint="#EBF5FB"
-                            android:text="📖 Ver exercício"
-                            android:textAllCaps="false"
-                            android:textColor="#007BFF"
-                            android:textSize="10sp"
-                            app:cornerRadius="6dp" />
                     </LinearLayout>
                 </LinearLayout>
 
                 <!-- Linha 3 -->
                 <LinearLayout
+                    android:id="@+id/rowEx3"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="10dp"
@@ -479,12 +461,15 @@
 
                     <!-- Cartão 5: Leg press -->
                     <LinearLayout
+                        android:id="@+id/cardEx5"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginEnd="6dp"
                         android:background="@drawable/bg_input_rounded"
                         android:elevation="2dp"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:orientation="vertical"
                         android:padding="10dp">
 
@@ -513,27 +498,19 @@
                             android:text="Pernas"
                             android:textColor="#6C757D"
                             android:textSize="10sp" />
-
-                        <Button
-                            android:layout_width="match_parent"
-                            android:layout_height="32dp"
-                            android:layout_marginTop="8dp"
-                            android:backgroundTint="#EBF5FB"
-                            android:text="📖 Ver exercício"
-                            android:textAllCaps="false"
-                            android:textColor="#007BFF"
-                            android:textSize="10sp"
-                            app:cornerRadius="6dp" />
                     </LinearLayout>
 
                     <!-- Cartão 6: Cadeira extensora -->
                     <LinearLayout
+                        android:id="@+id/cardEx6"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="6dp"
                         android:background="@drawable/bg_input_rounded"
                         android:elevation="2dp"
+                        android:clickable="true"
+                        android:focusable="true"
                         android:orientation="vertical"
                         android:padding="10dp">
 
@@ -562,17 +539,6 @@
                             android:text="Pernas"
                             android:textColor="#6C757D"
                             android:textSize="10sp" />
-
-                        <Button
-                            android:layout_width="match_parent"
-                            android:layout_height="32dp"
-                            android:layout_marginTop="8dp"
-                            android:backgroundTint="#EBF5FB"
-                            android:text="📖 Ver exercício"
-                            android:textAllCaps="false"
-                            android:textColor="#007BFF"
-                            android:textSize="10sp"
-                            app:cornerRadius="6dp" />
                     </LinearLayout>
                 </LinearLayout>
 

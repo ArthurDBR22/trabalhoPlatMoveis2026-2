@@ -20,6 +20,8 @@ import kotlinx.coroutines.tasks.await
 class StudentProfileActivity : AppCompatActivity() {
 
     private var isEditingPersonalInfo = false
+    private var isEditingPreferences = false
+
     private val auth = FirebaseAuth.getInstance()
     private val firestore = FirebaseFirestore.getInstance()
 
@@ -35,7 +37,13 @@ class StudentProfileActivity : AppCompatActivity() {
         val edtWeight = findViewById<EditText>(R.id.edtProfileWeight)
         val btnEditPersonalInfo = findViewById<TextView>(R.id.btnEditPersonalInfo)
 
-        loadUserProfile(edtName, edtEmail, edtDob, edtGender, edtHeight, edtWeight)
+        val edtPrefDays = findViewById<EditText>(R.id.edtPrefDays)
+        val edtPrefTime = findViewById<EditText>(R.id.edtPrefTime)
+        val edtPrefEquipment = findViewById<EditText>(R.id.edtPrefEquipment)
+        val edtPrefFocus = findViewById<EditText>(R.id.edtPrefFocus)
+        val btnEditPreferences = findViewById<TextView>(R.id.btnEditPreferences)
+
+        loadUserProfile(edtName, edtEmail, edtDob, edtGender, edtHeight, edtWeight, edtPrefDays, edtPrefTime, edtPrefEquipment, edtPrefFocus)
 
         btnEditPersonalInfo?.setOnClickListener {
             isEditingPersonalInfo = !isEditingPersonalInfo
@@ -49,7 +57,7 @@ class StudentProfileActivity : AppCompatActivity() {
                     field?.isFocusableInTouchMode = true
                 }
                 edtName?.requestFocus()
-                Toast.makeText(this, "Modo de edição ativado", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Modo de edição de dados pessoais ativado", Toast.LENGTH_SHORT).show()
             } else {
                 btnEditPersonalInfo.text = "Editar"
                 fields.forEach { field ->
@@ -61,12 +69,33 @@ class StudentProfileActivity : AppCompatActivity() {
             }
         }
 
-        findViewById<TextView>(R.id.btnEditPreferences)?.setOnClickListener {
-            Toast.makeText(this, "Modo de edição de preferências ativado", Toast.LENGTH_SHORT).show()
+        btnEditPreferences?.setOnClickListener {
+            isEditingPreferences = !isEditingPreferences
+            val prefFields = listOf(edtPrefDays, edtPrefTime, edtPrefEquipment, edtPrefFocus)
+
+            if (isEditingPreferences) {
+                btnEditPreferences.text = "Salvar"
+                prefFields.forEach { field ->
+                    field?.isEnabled = true
+                    field?.isFocusable = true
+                    field?.isFocusableInTouchMode = true
+                }
+                edtPrefDays?.requestFocus()
+                Toast.makeText(this, "Modo de edição de preferências ativado", Toast.LENGTH_SHORT).show()
+            } else {
+                btnEditPreferences.text = "Editar"
+                prefFields.forEach { field ->
+                    field?.isEnabled = false
+                    field?.isFocusable = false
+                    field?.isFocusableInTouchMode = false
+                }
+                saveUserPreferences(edtPrefDays, edtPrefTime, edtPrefEquipment, edtPrefFocus)
+            }
         }
 
         findViewById<Button>(R.id.btnSaveProfile)?.setOnClickListener {
             saveUserProfile(edtName, edtEmail, edtDob, edtGender, edtHeight, edtWeight)
+            saveUserPreferences(edtPrefDays, edtPrefTime, edtPrefEquipment, edtPrefFocus)
         }
 
         findViewById<Button>(R.id.btnLogout)?.setOnClickListener {
@@ -102,7 +131,13 @@ class StudentProfileActivity : AppCompatActivity() {
         val edtGender = findViewById<EditText>(R.id.edtProfileGender)
         val edtHeight = findViewById<EditText>(R.id.edtProfileHeight)
         val edtWeight = findViewById<EditText>(R.id.edtProfileWeight)
-        loadUserProfile(edtName, edtEmail, edtDob, edtGender, edtHeight, edtWeight)
+
+        val edtPrefDays = findViewById<EditText>(R.id.edtPrefDays)
+        val edtPrefTime = findViewById<EditText>(R.id.edtPrefTime)
+        val edtPrefEquipment = findViewById<EditText>(R.id.edtPrefEquipment)
+        val edtPrefFocus = findViewById<EditText>(R.id.edtPrefFocus)
+
+        loadUserProfile(edtName, edtEmail, edtDob, edtGender, edtHeight, edtWeight, edtPrefDays, edtPrefTime, edtPrefEquipment, edtPrefFocus)
     }
 
     private fun currentUserId(): String? = auth.currentUser?.uid
@@ -113,7 +148,11 @@ class StudentProfileActivity : AppCompatActivity() {
         edtDob: EditText?,
         edtGender: EditText?,
         edtHeight: EditText?,
-        edtWeight: EditText?
+        edtWeight: EditText?,
+        edtPrefDays: EditText?,
+        edtPrefTime: EditText?,
+        edtPrefEquipment: EditText?,
+        edtPrefFocus: EditText?
     ) {
         val uid = currentUserId() ?: return
         val txtProfileName = findViewById<TextView>(R.id.txtProfileName)
@@ -153,6 +192,12 @@ class StudentProfileActivity : AppCompatActivity() {
                     doc.getString("gender")?.takeIf { it.isNotBlank() }?.let { edtGender?.setText(it) }
                     doc.getString("height")?.takeIf { it.isNotBlank() }?.let { edtHeight?.setText(it) }
                     doc.getString("weight")?.takeIf { it.isNotBlank() }?.let { edtWeight?.setText(it) }
+
+                    // Preferências
+                    doc.getString("prefDays")?.takeIf { it.isNotBlank() }?.let { edtPrefDays?.setText(it) }
+                    doc.getString("prefTime")?.takeIf { it.isNotBlank() }?.let { edtPrefTime?.setText(it) }
+                    doc.getString("prefEquipment")?.takeIf { it.isNotBlank() }?.let { edtPrefEquipment?.setText(it) }
+                    doc.getString("prefFocus")?.takeIf { it.isNotBlank() }?.let { edtPrefFocus?.setText(it) }
                 }
             } catch (_: Exception) {
                 Toast.makeText(
@@ -195,13 +240,53 @@ class StudentProfileActivity : AppCompatActivity() {
                     .await()
                 Toast.makeText(
                     this@StudentProfileActivity,
-                    "Dados salvos no Firebase Firestore!",
+                    "Informações pessoais salvas com sucesso!",
                     Toast.LENGTH_SHORT
                 ).show()
             } catch (e: Exception) {
                 Toast.makeText(
                     this@StudentProfileActivity,
                     "Erro ao salvar no Firebase: ${e.localizedMessage}",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+        }
+    }
+
+    private fun saveUserPreferences(
+        edtPrefDays: EditText?,
+        edtPrefTime: EditText?,
+        edtPrefEquipment: EditText?,
+        edtPrefFocus: EditText?
+    ) {
+        val uid = currentUserId()
+        if (uid == null) {
+            Toast.makeText(this, "Usuário não autenticado.", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        val prefData = mapOf(
+            "prefDays" to (edtPrefDays?.text?.toString()?.trim().orEmpty()),
+            "prefTime" to (edtPrefTime?.text?.toString()?.trim().orEmpty()),
+            "prefEquipment" to (edtPrefEquipment?.text?.toString()?.trim().orEmpty()),
+            "prefFocus" to (edtPrefFocus?.text?.toString()?.trim().orEmpty())
+        )
+
+        lifecycleScope.launch {
+            try {
+                firestore.collection("users")
+                    .document(uid)
+                    .set(prefData, SetOptions.merge())
+                    .await()
+                Toast.makeText(
+                    this@StudentProfileActivity,
+                    "Preferências salvas com sucesso no Firebase!",
+                    Toast.LENGTH_SHORT
+                ).show()
+            } catch (e: Exception) {
+                Toast.makeText(
+                    this@StudentProfileActivity,
+                    "Erro ao salvar preferências: ${e.localizedMessage}",
                     Toast.LENGTH_LONG
                 ).show()
             }
