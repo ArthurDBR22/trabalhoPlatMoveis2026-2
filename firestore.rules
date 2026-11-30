@@ -28,7 +28,7 @@ service cloud.firestore {
     function isAdmin() {
       return hasRole('ADMIN');
     }
-
+Ao tentar salvar um treino como aluno clicando no botão do cronometro, estou recebendo um acesso negado, o aluno deve ser capaz de salvar o próprio treino
     // ==========================================
     // PERFIL DE USUÁRIOS
     // ==========================================
@@ -41,7 +41,7 @@ service cloud.firestore {
       allow create: if (isOwner(userId) && request.resource.data.role in ['STUDENT', 'INSTRUCTOR', 'ADMIN']) || isAdmin();
 
       // Atualização: Usuário comum não pode alterar seu próprio role; Admin pode alterar tudo
-      allow update: if (isOwner(userId) && request.resource.data.role == resource.data.role) || isAdmin();
+      allow update: if (isOwner(userId) && (!('role' in request.resource.data) || request.resource.data.role == resource.data.role)) || isAdmin();
 
       allow delete: if isAdmin();
 
@@ -64,8 +64,8 @@ service cloud.firestore {
       // ==========================================
       match /workout_sessions/{sessionId} {
         allow read: if isOwner(userId) || isInstructor();
-        allow create: if isOwner(userId);
-        allow update, delete: if isOwner(userId) || isInstructor();
+        allow create, update: if isOwner(userId);
+        allow delete: if isOwner(userId) || isInstructor();
       }
 
       // ==========================================
