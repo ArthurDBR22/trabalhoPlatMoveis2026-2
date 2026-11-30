@@ -1,13 +1,13 @@
 package com.example.telasocialepublicacao
 
 import com.example.myapplication.R
-import com.example.myapplication.ExerciciosActivity
 import com.example.myapplication.StudentHomeActivity
 import com.example.myapplication.StudentProfileActivity
 import com.example.myapplication.StudentWorkoutHubActivity
 import com.example.myapplication.data.model.FeedPost
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.storage.FirebaseStorage
 
 import android.content.Intent
 import android.net.Uri
@@ -18,29 +18,38 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageButton
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
+import com.bumptech.glide.Glide
 import com.google.android.material.bottomnavigation.BottomNavigationView
 import java.util.UUID
 
 class CriarPublicacaoFragment : Fragment() {
     private lateinit var edtPublicacao: EditText
+    private lateinit var btnPublicar: Button
+    private lateinit var imgPreviewMidia: ImageView
+    private lateinit var layoutPlaceholderMidia: LinearLayout
+
+    private var uriMidiaSelecionada: Uri? = null
     private var categoriaSelecionada = ""
     private val firestore = FirebaseFirestore.getInstance()
     private val auth = FirebaseAuth.getInstance()
-    
+    private val storage = FirebaseStorage.getInstance()
+
     private val selecionarMidia =
-        registerForActivityResult(ActivityResultContracts.GetMultipleContents()) { uris: List<Uri> ->
-            if (uris.isEmpty()) {
-                return@registerForActivityResult
-            }
-            if (uris.size > 5) {
-                Toast.makeText(requireContext(), "Você pode selecionar no máximo 5 arquivos.", Toast.LENGTH_SHORT).show()
-            } else {
-                Toast.makeText(requireContext(), "${uris.size} arquivo(s) selecionado(s)", Toast.LENGTH_SHORT).show()
+        registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+            if (uri != null) {
+                uriMidiaSelecionada = uri
+                imgPreviewMidia.visibility = View.VISIBLE
+                layoutPlaceholderMidia.visibility = View.GONE
+                Glide.with(this)
+                    .load(uri)
+                    .into(imgPreviewMidia)
+                Toast.makeText(requireContext(), "Imagem selecionada!", Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -52,11 +61,14 @@ class CriarPublicacaoFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         edtPublicacao = view.findViewById(R.id.edt_publicacao)
+        btnPublicar = view.findViewById(R.id.btn_publicar)
+        imgPreviewMidia = view.findViewById(R.id.img_preview_midia)
+        layoutPlaceholderMidia = view.findViewById(R.id.layout_placeholder_midia)
+
         val btnVoltar = view.findViewById<ImageButton>(R.id.btn_voltar)
         val areaMidia = view.findViewById<LinearLayout>(R.id.area_adicionar_midia)
         val btnCategoriaTreino = view.findViewById<Button>(R.id.btn_categoria_treino)
         val btnCategoriaMotivacao = view.findViewById<Button>(R.id.btn_categoria_motivacao)
-        val btnPublicar = view.findViewById<Button>(R.id.btn_publicar)
 
         val txtNomeUsuario = view.findViewById<TextView>(R.id.txt_nome_usuario)
         val txtUsernameUsuario = view.findViewById<TextView>(R.id.txt_username_usuario)
@@ -84,7 +96,7 @@ class CriarPublicacaoFragment : Fragment() {
         }
 
         areaMidia.setOnClickListener {
-            selecionarMidia.launch("*/*")
+            selecionarMidia.launch("image/*")
         }
 
         btnCategoriaTreino.setOnClickListener {
@@ -126,40 +138,68 @@ class CriarPublicacaoFragment : Fragment() {
 
     private fun publicar() {
         val texto = edtPublicacao.text.toString().trim()
-        if (texto.isEmpty()) {
-            Toast.makeText(requireContext(), "Escreva algo antes de publicar.", Toast.LENGTH_SHORT).show()
+        if (texto.isEmpty() && uriMidiaSelecionada == null) {
+            Toast.makeText(requireContext(), "Escreva algo ou selecione uma mídia antes de publicar.", Toast.LENGTH_SHORT).show()
             return
         }
-        
+
+        btnPublicar.isEnabled = false
         val userId = auth.currentUser?.uid ?: "user_desconhecido"
         val postId = UUID.randomUUID().toString()
-        
-        // Buscando o nome do usuário para atrelar ao post
+
         firestore.collection("users").document(userId).get()
             .addOnSuccessListener { doc ->
                 val authorName = doc.getString("name") ?: "Usuário Atual"
-                
-                val post = FeedPost(
-                    id = postId,
-                    authorId = userId,
-                    authorName = authorName,
-                    textContent = texto,
-                    likesCount = 0,
-                    commentsCount = 0,
-                    mediaUrl = null // Ninguém publicou foto, então salvamos como nulo
-                )
-                
-                firestore.collection("posts").document(postId).set(post)
-                    .addOnSuccessListener {
-                        Toast.makeText(requireActivity(), "Publicação feita com sucesso!", Toast.LENGTH_SHORT).show()
-                        parentFragmentManager.popBackStack()
-                    }
-                    .addOnFailureListener { e ->
-                        Toast.makeText(requireActivity(), "Erro ao publicar: ${e.message}", Toast.LENGTH_LONG).show()
-                    }
+
+                val selectedUri = uriMidiaSelecionada
+                if (selectedUri != null) {
+                    val storageRef = storage.reference.child("posts_media/${postId}.jpg")
+                    storageRef.putFile(selectedUri)
+                        .addOnSuccessListener {
+                            storageRef.downloadUrl.addOnSuccessListener { downloadUri ->
+                                salvarPostNoFirestore(postId, userId, authorName, texto, downloadUri.toString())
+                            }.addOnFailureListener {
+                                salvarPostNoFirestore(postId, userId, authorName, texto, selectedUri.toString())
+                            }
+                        }
+                        .addOnFailureListener {
+                            salvarPostNoFirestore(postId, userId, authorName, texto, selectedUri.toString())
+                        }
+                } else {
+                    salvarPostNoFirestore(postId, userId, authorName, texto, null)
+                }
             }
-            .addOnFailureListener {
-                Toast.makeText(requireActivity(), "Erro ao identificar usuário.", Toast.LENGTH_SHORT).show()
+            .addOnFailureListener { e ->
+                btnPublicar.isEnabled = true
+                Toast.makeText(requireActivity(), "Erro ao identificar usuário: ${e.message}", Toast.LENGTH_SHORT).show()
+            }
+    }
+
+    private fun salvarPostNoFirestore(
+        postId: String,
+        userId: String,
+        authorName: String,
+        texto: String,
+        mediaUrl: String?
+    ) {
+        val post = FeedPost(
+            id = postId,
+            authorId = userId,
+            authorName = authorName,
+            textContent = texto,
+            likesCount = 0,
+            commentsCount = 0,
+            mediaUrl = mediaUrl
+        )
+
+        firestore.collection("posts").document(postId).set(post)
+            .addOnSuccessListener {
+                Toast.makeText(requireActivity(), "Publicação feita com sucesso!", Toast.LENGTH_SHORT).show()
+                parentFragmentManager.popBackStack()
+            }
+            .addOnFailureListener { e ->
+                btnPublicar.isEnabled = true
+                Toast.makeText(requireActivity(), "Erro ao publicar: ${e.message}", Toast.LENGTH_LONG).show()
             }
     }
 }

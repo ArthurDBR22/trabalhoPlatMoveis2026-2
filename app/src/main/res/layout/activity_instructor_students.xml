@@ -25,7 +25,7 @@
             <View
                 android:id="@+id/headerBg"
                 android:layout_width="0dp"
-                android:layout_height="250dp"
+                android:layout_height="140dp"
                 android:background="#007BFF"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -109,138 +109,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@+id/imgTitleGroup" />
 
-            <!-- Cartões de Estatísticas -->
-            <LinearLayout
-                android:id="@+id/layoutStats"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
-                android:layout_marginTop="20dp"
-                android:orientation="horizontal"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/txtHeaderSub">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="75dp"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="4dp"
-                    android:background="@drawable/bg_input_rounded"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:elevation="2dp">
-                    <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/baseline_groups_24" app:tint="#007BFF"/>
-                    <TextView android:id="@+id/txtStatAtivos" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#0A192F" android:textSize="15sp" android:textStyle="bold"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ativos" android:textColor="#6C757D" android:textSize="10sp" android:textStyle="bold"/>
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="75dp"
-                    android:layout_weight="1"
-                    android:layout_marginHorizontal="2dp"
-                    android:background="@drawable/bg_input_rounded"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:elevation="2dp">
-                    <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/baseline_bar_chart_24" app:tint="#28A745"/>
-                    <TextView android:id="@+id/txtStatEvoluindo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#0A192F" android:textSize="15sp" android:textStyle="bold"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Evoluindo" android:textColor="#6C757D" android:textSize="10sp" android:textStyle="bold"/>
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="75dp"
-                    android:layout_weight="1"
-                    android:layout_marginHorizontal="2dp"
-                    android:background="@drawable/bg_input_rounded"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:elevation="2dp">
-                    <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/baseline_groups_24" app:tint="#FD7E14"/>
-                    <TextView android:id="@+id/txtStatNovos" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#0A192F" android:textSize="15sp" android:textStyle="bold"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Novos" android:textColor="#6C757D" android:textSize="10sp" android:textStyle="bold"/>
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="75dp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="4dp"
-                    android:background="@drawable/bg_input_rounded"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:elevation="2dp">
-                    <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/baseline_groups_24" app:tint="#DC3545"/>
-                    <TextView android:id="@+id/txtStatInativos" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#0A192F" android:textSize="15sp" android:textStyle="bold"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Inativos" android:textColor="#6C757D" android:textSize="10sp" android:textStyle="bold"/>
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- Barra de Pesquisa -->
-            <EditText
-                android:id="@+id/edtSearchStudent"
-                android:layout_width="0dp"
-                android:layout_height="48dp"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
-                android:layout_marginTop="20dp"
-                android:background="@drawable/bg_input_rounded"
-                android:hint="🔍 Buscar aluno por nome..."
-                android:paddingStart="16dp"
-                android:textSize="13sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/layoutStats" />
-
             <!-- Abas de Filtro -->
-            <LinearLayout
-                android:id="@+id/layoutFilters"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
-                android:layout_marginTop="12dp"
-                android:orientation="horizontal"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/edtSearchStudent">
-
-                <Button
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_weight="1"
-                    android:layout_marginEnd="4dp"
-                    android:backgroundTint="#007BFF"
-                    android:text="Todos"
-                    android:textColor="@android:color/white"
-                    android:textSize="11sp"
-                    app:cornerRadius="8dp" />
-
-                <Button
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_weight="1"
-                    android:layout_marginHorizontal="2dp"
-                    android:backgroundTint="@android:color/white"
-                    android:text="Ativos"
-                    android:textColor="#6C757D"
-                    android:textSize="11sp"
-                    app:cornerRadius="8dp" />
-
-                <Button
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_weight="1"
-                    android:layout_marginHorizontal="2dp"
-                    android:backgroundTint="@android:color/white"
-                    android:text="Inativos"
-                    android:textColor="#6C757D"
-                    android:textSize="11sp"
-                    app:cornerRadius="8dp" />
-            </LinearLayout>
 
             <!-- RECYCLERVIEW (Onde os itens do student_item vão aparecer) -->
             <androidx.recyclerview.widget.RecyclerView
@@ -249,12 +118,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="20dp"
                 android:layout_marginEnd="20dp"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="20dp"
                 android:nestedScrollingEnabled="false"
-                tools:listitem="@layout/item_student"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/layoutFilters" />
+                app:layout_constraintTop_toBottomOf="@+id/txtHeaderSub"
+                tools:listitem="@layout/item_student" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </ScrollView>

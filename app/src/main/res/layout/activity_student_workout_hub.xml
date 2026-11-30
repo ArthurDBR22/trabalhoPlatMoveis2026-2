@@ -74,16 +74,6 @@
                         android:src="@drawable/baseline_notifications_24"
                         app:tint="@android:color/white" />
 
-                    <ImageButton
-                        android:id="@+id/btnConfiguracoesHeader"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:background="@drawable/bg_input_rounded"
-                        android:backgroundTint="#22FFFFFF"
-                        android:contentDescription="Configurações"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_engrenagem"
-                        app:tint="@android:color/white" />
                 </LinearLayout>
             </RelativeLayout>
 
@@ -91,9 +81,9 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
                 android:orientation="vertical"
-                android:paddingHorizontal="20dp"
-                android:layout_marginTop="-20dp">
+                android:paddingHorizontal="20dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -103,15 +93,15 @@
                     android:textSize="24sp"
                     android:textStyle="bold" />
 
+                <!-- 2x2 Grid Section -->
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="4dp"
                     android:text="Tudo o que você precisa para treinar melhor."
                     android:textColor="#6C757D"
                     android:textSize="13sp" />
 
-                <!-- 2x2 Grid Section -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -124,11 +114,11 @@
                         android:id="@+id/cardExercicios"
                         android:layout_width="0dp"
                         android:layout_height="220dp"
-                        android:layout_weight="1"
                         android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="#051D40"
                         app:cardCornerRadius="16dp"
-                        app:cardElevation="4dp"
-                        android:backgroundTint="#051D40">
+                        app:cardElevation="4dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -157,8 +147,8 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="0dp"
-                                android:layout_weight="1"
                                 android:layout_marginTop="6dp"
+                                android:layout_weight="1"
                                 android:text="Explore uma biblioteca com diversos exercícios e aprenda a execução correta."
                                 android:textColor="#B0BEC5"
                                 android:textSize="11sp" />
@@ -182,11 +172,11 @@
                         android:id="@+id/cardExerciciosAcademia"
                         android:layout_width="0dp"
                         android:layout_height="220dp"
-                        android:layout_weight="1"
                         android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="@android:color/white"
                         app:cardCornerRadius="16dp"
-                        app:cardElevation="3dp"
-                        android:backgroundTint="@android:color/white">
+                        app:cardElevation="3dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -215,8 +205,8 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="0dp"
-                                android:layout_weight="1"
                                 android:layout_marginTop="6dp"
+                                android:layout_weight="1"
                                 android:text="Veja todos os exercícios organizados por grupos musculares."
                                 android:textColor="#6C757D"
                                 android:textSize="11sp" />
@@ -250,11 +240,11 @@
                         android:id="@+id/cardTreinoPersonalizado"
                         android:layout_width="0dp"
                         android:layout_height="220dp"
-                        android:layout_weight="1"
                         android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="@android:color/white"
                         app:cardCornerRadius="16dp"
-                        app:cardElevation="3dp"
-                        android:backgroundTint="@android:color/white">
+                        app:cardElevation="3dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -283,8 +273,8 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="0dp"
-                                android:layout_weight="1"
                                 android:layout_marginTop="6dp"
+                                android:layout_weight="1"
                                 android:text="Monte seu treino de acordo com seus objetivos e disponibilidade."
                                 android:textColor="#6C757D"
                                 android:textSize="11sp" />
@@ -308,11 +298,11 @@
                         android:id="@+id/cardCronometro"
                         android:layout_width="0dp"
                         android:layout_height="220dp"
-                        android:layout_weight="1"
                         android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:backgroundTint="@android:color/white"
                         app:cardCornerRadius="16dp"
-                        app:cardElevation="3dp"
-                        android:backgroundTint="@android:color/white">
+                        app:cardElevation="3dp">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -341,8 +331,8 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="0dp"
-                                android:layout_weight="1"
                                 android:layout_marginTop="6dp"
+                                android:layout_weight="1"
                                 android:text="Controle seus intervalos e mantenha o foco durante o treino."
                                 android:textColor="#6C757D"
                                 android:textSize="11sp" />
@@ -369,9 +359,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
+                    android:backgroundTint="@android:color/white"
                     app:cardCornerRadius="16dp"
-                    app:cardElevation="3dp"
-                    android:backgroundTint="@android:color/white">
+                    app:cardElevation="3dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -392,8 +382,8 @@
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
                             android:layout_marginStart="12dp"
+                            android:layout_weight="1"
                             android:orientation="vertical">
 
                             <TextView

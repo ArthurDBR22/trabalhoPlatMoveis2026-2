@@ -46,6 +46,9 @@ dependencies {
     implementation(libs.firebase.auth)
     implementation(libs.firebase.storage)
 
+    // Glide para carregamento de imagens
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+
     // Coroutines
     implementation(libs.kotlinx.coroutines.play.services)
     implementation(libs.kotlinx.coroutines.android)

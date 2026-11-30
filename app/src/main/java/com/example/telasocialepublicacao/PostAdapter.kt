@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import com.bumptech.glide.Glide
 
 class PostAdapter(
     private val listaPosts: List<FeedPost>,
@@ -52,8 +53,11 @@ class PostAdapter(
             holder.imgPostagem.visibility = View.GONE
         } else {
             holder.imgPostagem.visibility = View.VISIBLE
-            // Aqui carregaria a imagem (Glide/Picasso). Como não tem, deixamos um placeholder
-            holder.imgPostagem.setImageResource(android.R.drawable.ic_menu_gallery)
+            Glide.with(holder.itemView.context)
+                .load(post.mediaUrl)
+                .placeholder(android.R.drawable.ic_menu_gallery)
+                .error(android.R.drawable.ic_menu_report_image)
+                .into(holder.imgPostagem)
         }
     }
 
